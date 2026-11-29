@@ -15,7 +15,7 @@ export function RouteError({ home, onError }: { home: '/' | '/admin'; onError?: 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-offwhite p-6">
       <div className="max-w-md rounded-2xl border border-line bg-white p-8 text-center shadow-card">
-        <LumeIcon className="mx-auto mb-4 size-12" tone="dark" />
+        <LumeIcon className="mx-auto mb-4 size-12" />
         <p className="eyebrow mb-3">Algo saiu do lugar</p>
         <h1 className="text-xl font-light text-noite">Não foi possível exibir esta tela</h1>
         <p className="mt-2 text-sm text-ink-muted">

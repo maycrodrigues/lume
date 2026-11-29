@@ -84,7 +84,7 @@ export function AppShell() {
       <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-[248px] bg-noite lg:block">{sidebar}</aside>
 
       <div className="no-print sticky top-0 z-20 flex items-center justify-between bg-noite px-4 py-3 lg:hidden">
-        <LumeWordmark compact />
+        <LumeWordmark size="sm" />
         <button type="button" onClick={() => setMenuOpenAt(location.key)} aria-label="Abrir menu" className="rounded-full p-2 text-white hover:bg-white/10">
           <Menu className="size-5" strokeWidth={1.5} />
         </button>
