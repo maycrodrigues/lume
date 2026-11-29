@@ -25,7 +25,7 @@ Os dados de demonstração são gerados com Faker (pt-BR) em `src/application/de
 | Rota | O que é |
 |---|---|
 | `/` | Landing page pública da clínica: abordagem, tratamentos, como funciona e contato. |
-| `/press-kit` | Destino do QR Code do Press Kit da inauguração. Até 05/01/2027 mostra o voucher (um procedimento na LUME) com o botão de WhatsApp; a partir de 06/01/2027 (horário de Brasília) mostra só o contato por telefone. Para conferir como fica depois do prazo: `/press-kit?data=2027-01-06` (o parâmetro só avança a data, não reativa o voucher). |
+| `/press-kit` | Destino do QR Code do Press Kit da inauguração. Até 05/01/2027 mostra o voucher (um procedimento na LUME) com o botão de WhatsApp; a partir de 06/01/2027 (horário de Brasília) mostra só o contato por telefone. O telefone/WhatsApp do press-kit, (27) 99987-2187, fica fixo em `PressKitPage.tsx`, e não no `site.json`, porque vai impresso no QR Code. Para conferir como fica depois do prazo: `/press-kit?data=2027-01-06` (o parâmetro só avança a data, não reativa o voucher). |
 | `/admin/...` | Todo o painel (agenda, pacientes, financeiro…), sempre atrás do PIN de acesso. O rodapé da landing tem o link "Área da profissional". |
 
 - **Dados de contato da landing:** vêm do painel. Veja "Publicação dos dados no site" abaixo.

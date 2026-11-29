@@ -1,6 +1,6 @@
-import { ArrowRight, AtSign, CalendarHeart, Gift, MessageCircle, Phone, type LucideIcon } from 'lucide-react'
+import { ArrowRight, AtSign, CalendarHeart, Gift, Headphones, MessageCircle, Phone, UserRound, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { isPressKitVoucherActive, PRESS_KIT_VOUCHER_LAST_DAY } from '@/domain'
 import { LumeLogo } from '../../components/brand/Logo'
 import { cn } from '../../lib/cn'
@@ -33,11 +33,19 @@ const PHOTO = unsplash('photo-1570174006382-148305ce4972', { width: 1280, height
 const VOUCHER_MESSAGE = 'Olá! Recebi o Press Kit da LUME e quero agendar meu momento com o voucher especial.'
 const CONTACT_MESSAGE = 'Olá! Recebi o Press Kit da LUME e gostaria de agendar um horário.'
 
-/** Link de ligação: com o DDI quando o número também é de WhatsApp (já vem com 55). */
-const telHref = (site: SiteInfo) => (site.whatsapp ? `tel:+${site.whatsapp}` : `tel:${(site.phone ?? '').replace(/\D/g, '')}`)
+/** Playlist de relaxamento da LUME no YouTube, para acompanhar o ritual. */
+const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLJearBAE7Ahc'
 
-/** Contatos da landing page, para quando o site ainda não tem o WhatsApp publicado. */
-const LANDING_CONTACT = `${import.meta.env.BASE_URL}#contato`
+/**
+ * Telefone e WhatsApp do Press Kit. Ficam fixos aqui (e não no site.json publicado pelo painel)
+ * porque o QR Code já vai impresso: o número não pode mudar nem depender de uma publicação.
+ */
+const PRESS_KIT_CONTACT = { phone: '(27) 99987-2187', whatsapp: '5527999872187' }
+
+/** Dados do site com o contato do Press Kit (o Instagram continua vindo do site.json, se publicado). */
+type Contact = SiteInfo & typeof PRESS_KIT_CONTACT
+
+const telHref = (contact: Contact) => `tel:+${contact.whatsapp}`
 
 const lastDay = new Date(`${PRESS_KIT_VOUCHER_LAST_DAY}T12:00:00-03:00`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' })
 
@@ -98,7 +106,7 @@ function useToday() {
 }
 
 export function PressKitPage() {
-  const site = useSiteInfo()
+  const site: Contact = { ...useSiteInfo(), ...PRESS_KIT_CONTACT }
   const voucherActive = isPressKitVoucherActive(useToday())
 
   return (
@@ -189,8 +197,28 @@ function Ritual() {
             )
           })}
         </ol>
+        <Playlist />
       </div>
     </section>
+  )
+}
+
+/** Convite para ouvir a playlist durante o ritual, sobre o céu estrelado. */
+function Playlist() {
+  return (
+    <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-6 rounded-3xl border border-white/10 bg-white/[0.06] p-7 text-center backdrop-blur-sm sm:mt-14 sm:flex-row sm:p-8 sm:text-left">
+      <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,#ead9e6_45%,#a794b3)] text-noite shadow-pop">
+        <Headphones className="size-7" strokeWidth={1.5} aria-hidden />
+      </span>
+      <div className="flex-1">
+        <p className="text-[11px] font-medium tracking-[0.22em] text-lilas uppercase">Trilha do seu ritual</p>
+        <h3 className="mt-2 text-xl font-semibold text-perola">Uma playlist especial para relaxar</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-cinza">Preparamos uma seleção de músicas para acompanhar o seu momento. Dê o play, diminua as luzes e deixe o som conduzir a sua pausa.</p>
+      </div>
+      <CtaLink href={PLAYLIST_URL} external tone="light" icon={Headphones} className="sm:shrink-0">
+        Ouvir a playlist
+      </CtaLink>
+    </div>
   )
 }
 
@@ -233,8 +261,7 @@ function Invitation() {
   )
 }
 
-function Voucher({ site }: { site: SiteInfo }) {
-  const href = site.whatsapp ? whatsappLink(site.whatsapp, VOUCHER_MESSAGE) : LANDING_CONTACT
+function Voucher({ site }: { site: Contact }) {
   return (
     <section aria-labelledby="voucher" className="bg-lilas py-16 text-noite sm:py-24">
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
@@ -252,10 +279,14 @@ function Voucher({ site }: { site: SiteInfo }) {
             01 voucher especial
           </h2>
           <p className="relative mt-2 text-xl font-medium sm:text-2xl">Um procedimento na LUME</p>
+          <p className="relative mt-6 border-t border-cinza/60 pt-4 text-[11px] leading-relaxed font-medium tracking-[0.16em] text-accent uppercase sm:tracking-[0.2em]">
+            <UserRound className="mr-1.5 inline size-4 -translate-y-px align-middle" strokeWidth={1.5} aria-hidden />
+            Convite pessoal e intransferível
+          </p>
         </div>
 
         <p className="mt-10 text-base leading-relaxed">Para resgatar seu presente, basta clicar no botão abaixo e conversar conosco pelo WhatsApp.</p>
-        <CtaLink href={href} external={Boolean(site.whatsapp)} icon={MessageCircle} className="mt-6">
+        <CtaLink href={whatsappLink(site.whatsapp, VOUCHER_MESSAGE)} external icon={MessageCircle} className="mt-6">
           Quero agendar meu momento
         </CtaLink>
         <p className="mt-6 text-[15px] leading-relaxed">Um momento dedicado especialmente a você, para conhecer nosso espaço e viver uma experiência de cuidado.</p>
@@ -270,7 +301,7 @@ function Voucher({ site }: { site: SiteInfo }) {
 }
 
 /** Depois do prazo do voucher: só os canais de contato, com o telefone em destaque. */
-function ContactOnly({ site }: { site: SiteInfo }) {
+function ContactOnly({ site }: { site: Contact }) {
   return (
     <section aria-labelledby="contato" className="bg-lilas py-16 text-noite sm:py-24">
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
@@ -278,35 +309,26 @@ function ContactOnly({ site }: { site: SiteInfo }) {
           Agende seu horário
         </h2>
         <p className="mt-4 text-base leading-relaxed">Fale com a gente para escolher o melhor dia e horário para você.</p>
-        {site.phone ? (
-          <CtaLink href={telHref(site)} icon={Phone} className="mt-8">
-            {site.phone}
-          </CtaLink>
-        ) : (
-          <CtaLink href={LANDING_CONTACT} className="mt-8">
-            Ver contatos da LUME
-          </CtaLink>
-        )}
-        {site.whatsapp && (
-          <a href={whatsappLink(site.whatsapp, CONTACT_MESSAGE)} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
-            <MessageCircle className="size-4" strokeWidth={1.5} aria-hidden />
-            Prefere mensagem? Chame no WhatsApp
-          </a>
-        )}
+        <CtaLink href={telHref(site)} icon={Phone} className="mt-8">
+          {site.phone}
+        </CtaLink>
+        <a href={whatsappLink(site.whatsapp, CONTACT_MESSAGE)} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
+          <MessageCircle className="size-4" strokeWidth={1.5} aria-hidden />
+          Prefere mensagem? Chame no WhatsApp
+        </a>
       </div>
     </section>
   )
 }
 
 /** Telefone e Instagram abaixo do botão do voucher (o cartão vazio do impresso). */
-function Channels({ site }: { site: SiteInfo }) {
+function Channels({ site }: { site: Contact }) {
   const channels = [
-    site.phone && { icon: Phone, label: 'Telefone', value: site.phone, href: telHref(site) },
+    { icon: Phone, label: 'Telefone', value: site.phone, href: telHref(site) },
     site.instagram && { icon: AtSign, label: 'Instagram', value: `@${site.instagram}`, href: `https://instagram.com/${site.instagram}` },
   ].filter(Boolean) as Array<{ icon: LucideIcon; label: string; value: string; href: string }>
-  if (channels.length === 0) return null
   return (
-    <ul className="mx-auto mt-14 grid max-w-md gap-3 rounded-3xl bg-perola-soft/90 p-5 text-left shadow-card sm:grid-cols-2">
+    <ul className={cn('mx-auto mt-14 grid gap-3 rounded-3xl bg-perola-soft/90 p-5 text-left shadow-card', channels.length > 1 ? 'max-w-md sm:grid-cols-2' : 'max-w-xs')}>
       {channels.map(({ icon: Icon, label, value, href }) => (
         <li key={label}>
           <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="group flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-white/70">
@@ -324,13 +346,28 @@ function Channels({ site }: { site: SiteInfo }) {
   )
 }
 
-function CtaLink({ href, external = false, icon: Icon = ArrowRight, className, children }: { href: string; external?: boolean; icon?: LucideIcon; className?: string; children: ReactNode }) {
+function CtaLink({
+  href,
+  external = false,
+  tone = 'dark',
+  icon: Icon = ArrowRight,
+  className,
+  children,
+}: {
+  href: string
+  external?: boolean
+  tone?: 'dark' | 'light'
+  icon?: LucideIcon
+  className?: string
+  children: ReactNode
+}) {
   return (
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
       className={cn(
-        'presskit-press inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-noite px-6 py-3 text-[13px] font-semibold tracking-[0.06em] text-white uppercase sm:px-8 sm:text-sm sm:tracking-[0.12em] shadow-pop transition-colors hover:bg-noite-700 sm:w-auto',
+        'presskit-press inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[13px] font-semibold tracking-[0.06em] uppercase shadow-pop transition-colors sm:w-auto sm:px-8 sm:text-sm sm:tracking-[0.12em]',
+        tone === 'dark' ? 'bg-noite text-white hover:bg-noite-700' : 'bg-perola text-noite hover:bg-white',
         className,
       )}
     >
@@ -341,23 +378,9 @@ function CtaLink({ href, external = false, icon: Icon = ArrowRight, className, c
 }
 
 function Footer() {
-  const link = 'underline-offset-4 transition-colors hover:text-white hover:underline'
   return (
-    <footer className="flex flex-col items-center gap-3 px-4 py-10 text-center text-[11px] text-cinza/80 sm:flex-row sm:justify-between sm:px-6">
+    <footer className="px-4 py-10 text-center text-[11px] text-cinza/80 sm:px-6">
       <p>© {new Date().getFullYear()} LUME · Estética &amp; Cuidado Integrado</p>
-      <Link to="/" className={cn('text-xs text-perola', link)}>
-        Conheça a LUME
-      </Link>
-      <p>
-        Foto:{' '}
-        <a href={PHOTO.credit.page} target="_blank" rel="noreferrer" className={link}>
-          {PHOTO.credit.name}
-        </a>{' '}
-        ·{' '}
-        <a href="https://unsplash.com" target="_blank" rel="noreferrer" className={link}>
-          Unsplash
-        </a>
-      </p>
     </footer>
   )
 }
