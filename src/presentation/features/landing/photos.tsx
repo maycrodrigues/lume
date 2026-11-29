@@ -12,7 +12,7 @@ export interface LandingPhoto {
   credit: { name: string; page: string }
 }
 
-function unsplash(
+export function unsplash(
   photo: string,
   { width, height, focus = [0.5, 0.5], zoom = 1 }: { width: number; height: number; focus?: [number, number]; zoom?: number },
   alt: string,

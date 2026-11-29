@@ -22,6 +22,8 @@ export function createAppRouter(loadServices: LoadServices) {
   return createBrowserRouter(
     [
       { index: true, element: <LandingPage />, errorElement: <RouteError home="/" /> },
+      // Destino do QR Code do Press Kit da inauguração (o endereço vai impresso: não mudar).
+      { path: 'press-kit', lazy: screen(() => import('../features/press-kit/PressKitPage'), (m) => m.PressKitPage), errorElement: <RouteError home="/" /> },
       {
         path: 'admin',
         lazy: async () => {

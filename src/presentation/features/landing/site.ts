@@ -19,7 +19,7 @@ export const SiteContext = createContext<SiteInfo>(FALLBACK_SITE)
 
 const WHATSAPP_MESSAGE = 'Olá! Gostaria de agendar uma avaliação na LUME.'
 
-export const whatsappLink = (number: string) => `https://wa.me/${number}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+export const whatsappLink = (number: string, message = WHATSAPP_MESSAGE) => `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 
 /** Botões "Agendar avaliação": WhatsApp, se publicado; senão, a seção de contato. */
 export const bookingLink = (site: SiteInfo) => (site.whatsapp ? { href: whatsappLink(site.whatsapp), external: true } : { href: '#contato', external: false })

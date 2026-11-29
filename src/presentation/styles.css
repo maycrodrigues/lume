@@ -84,6 +84,188 @@
     font-variant-numeric: tabular-nums;
   }
   /* Horário fechado na agenda (fora do expediente ou bloqueado) */
+  /* Press Kit: entrada suave do topo e resposta ao toque nos botões */
+  .presskit-rise {
+    animation: presskit-rise 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .presskit-press {
+    transition:
+      background-color 200ms ease,
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .presskit-press:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .presskit-rise {
+      animation-name: presskit-fade;
+    }
+  }
+
+  /*
+   * Press Kit: efeitos de fundo. Tudo anima só transform e opacity (fica no compositor) e só
+   * com movimento liberado. O parallax e os traços usam animação por rolagem (scroll-driven);
+   * nos navegadores sem suporte, a página fica estática e completa.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .presskit-aurora {
+      animation: presskit-drift 22s ease-in-out infinite alternate;
+    }
+    .presskit-aurora-alt {
+      animation-duration: 28s;
+      animation-direction: alternate-reverse;
+    }
+    .presskit-aurora-slow {
+      animation-duration: 34s;
+    }
+    .presskit-twinkle {
+      animation: presskit-twinkle 5.5s ease-in-out infinite;
+    }
+    .presskit-shooting-star {
+      animation: presskit-shooting-star 11s cubic-bezier(0.23, 1, 0.32, 1) 3s infinite;
+    }
+    .presskit-float {
+      animation: presskit-float 9s ease-in-out infinite alternate;
+    }
+    .presskit-sheen {
+      animation: presskit-sheen 7s cubic-bezier(0.77, 0, 0.175, 1) 1.5s infinite;
+    }
+
+    @supports (animation-timeline: view()) {
+      .presskit-invite {
+        view-timeline: --presskit-invite block;
+      }
+      .presskit-parallax {
+        animation: presskit-parallax linear both;
+        animation-timeline: --presskit-invite;
+      }
+      .presskit-sky {
+        view-timeline: --presskit-sky block;
+      }
+      .presskit-stars-far,
+      .presskit-stars-near {
+        animation: presskit-stars-far linear both;
+        animation-timeline: --presskit-sky;
+      }
+      .presskit-stars-near {
+        animation-name: presskit-stars-near;
+      }
+      .presskit-draw {
+        stroke-dasharray: 1;
+        animation: presskit-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      .presskit-draw-late {
+        animation-range: entry 30% cover 55%;
+      }
+      .presskit-pop {
+        animation: presskit-pop linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+    }
+  }
+  @keyframes presskit-drift {
+    from {
+      transform: translate3d(-6%, -4%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(8%, 6%, 0) scale(1.15);
+    }
+  }
+  @keyframes presskit-twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+  /* Passa rápido no começo do ciclo e some; o resto do tempo fica invisível. */
+  @keyframes presskit-shooting-star {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-28deg);
+    }
+    2% {
+      opacity: 1;
+    }
+    9%,
+    100% {
+      opacity: 0;
+      transform: translate3d(-340px, 180px, 0) rotate(-28deg);
+    }
+  }
+  @keyframes presskit-float {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-14px, 18px, 0);
+    }
+  }
+  @keyframes presskit-sheen {
+    0% {
+      transform: translateX(0) skewX(-18deg);
+    }
+    30%,
+    100% {
+      transform: translateX(320%) skewX(-18deg);
+    }
+  }
+  @keyframes presskit-parallax {
+    from {
+      transform: translate3d(0, -10%, 0);
+    }
+    to {
+      transform: translate3d(0, 10%, 0);
+    }
+  }
+  @keyframes presskit-stars-far {
+    from {
+      transform: translate3d(0, -5%, 0);
+    }
+    to {
+      transform: translate3d(0, 5%, 0);
+    }
+  }
+  @keyframes presskit-stars-near {
+    from {
+      transform: translate3d(0, 12%, 0);
+    }
+    to {
+      transform: translate3d(0, -12%, 0);
+    }
+  }
+  @keyframes presskit-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes presskit-pop {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.96);
+    }
+  }
+  @keyframes presskit-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes presskit-fade {
+    from {
+      opacity: 0;
+    }
+  }
   .closed-hatch {
     background-color: rgb(247 243 246 / 0.85);
     background-image: repeating-linear-gradient(135deg, var(--color-line-strong) 0 1px, transparent 1px 9px);

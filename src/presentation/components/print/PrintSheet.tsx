@@ -1,7 +1,7 @@
 import { ArrowLeft, Printer } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { ClinicSettings } from '@/domain'
-import { LumeIcon } from '../brand/Logo'
+import { LumeWordmark } from '../brand/Logo'
 import { Button } from '../ui/Button'
 
 /** Folha A4 com a identidade da LUME: cabeçalho, conteúdo, assinaturas e rodapé. */
@@ -23,13 +23,7 @@ export function PrintSheet({ clinic, onPrint, children, signatures = [] }: { cli
 
       <article className="mx-auto flex min-h-[277mm] max-w-[210mm] flex-col bg-white px-[18mm] py-[16mm] shadow-card print:min-h-0 print:p-0 print:shadow-none">
         <header className="flex items-center justify-between border-b border-perola pb-6">
-          <div className="flex items-center gap-4">
-            <LumeIcon className="size-14" tone="dark" />
-            <div>
-              <p className="text-2xl font-light tracking-[0.4em] text-noite">LUME</p>
-              <p className="mt-1 text-[8px] font-medium tracking-[0.22em] text-ink-muted uppercase">Estética &amp; Cuidado Integrado</p>
-            </div>
-          </div>
+          <LumeWordmark size="lg" />
           <div className="text-right text-xs leading-relaxed text-ink-soft">
             <p className="font-medium text-ink">{clinic.professionalName}</p>
             {clinic.professionalRegistry && <p>{clinic.professionalRegistry}</p>}

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import type { AccessStatus } from '@/application'
 import { PIN_LENGTH } from '@/domain'
 import { useServices } from '../../app/services'
-import { LumeIcon } from '../../components/brand/Logo'
+import { LumeLogo } from '../../components/brand/Logo'
 import { useConfirm } from '../../components/ui/Confirm'
 import { cn } from '../../lib/cn'
 import { errorMessage } from '../../hooks/useAction'
@@ -130,9 +130,7 @@ export function LockScreen({ status, onChanged }: { status: LockedStatus; onChan
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-noite px-4 py-10 text-white">
       <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-lilas/10 blur-3xl" />
       <div className="relative w-full max-w-[320px] text-center">
-        <LumeIcon className="mx-auto size-14" />
-        <p className="mt-4 text-[22px] font-light tracking-[0.42em]">LUME</p>
-        <p className="mt-1.5 text-[8px] font-medium tracking-[0.14em] text-cinza uppercase">Estética &amp; Cuidado Integrado</p>
+        <LumeLogo className="mx-auto w-44" />
 
         <h1 className="mt-10 text-lg font-light">{title}</h1>
         <p className="mx-auto mt-1.5 max-w-[280px] text-xs leading-relaxed text-cinza">{description}</p>

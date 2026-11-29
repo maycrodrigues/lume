@@ -125,7 +125,7 @@ function Header() {
     <header className="sticky top-0 z-30 border-b border-line/70 bg-offwhite/85 backdrop-blur">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <a href="#inicio" aria-label="LUME · início">
-          <LumeWordmark tone="dark" compact />
+          <LumeWordmark size="sm" />
         </a>
         <nav aria-label="Seções" className="hidden items-center gap-8 md:flex">
           {NAV.map((item) => (
@@ -191,7 +191,7 @@ function HeroArt() {
       </div>
       <div className="absolute inset-3 rounded-t-full rounded-b-[2rem] border border-white/60" />
       <span className="absolute top-5 left-1/2 flex size-14 -translate-x-1/2 items-center justify-center rounded-full bg-white/85 shadow-card backdrop-blur" aria-hidden>
-        <LumeIcon className="size-9" tone="dark" />
+        <LumeIcon className="size-10" label="" />
       </span>
       <div aria-hidden className="absolute -bottom-5 -left-8 size-24 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,#ead9e6_45%,#a794b3)] shadow-pop sm:-left-12 sm:size-28" />
       <div className="absolute right-[-1.5rem] bottom-3 w-52 rounded-2xl border border-white/80 bg-white/90 p-4 shadow-pop backdrop-blur sm:right-[-3rem] sm:bottom-14 sm:w-56">
