@@ -1,16 +1,15 @@
-import { Moon, MoonStar } from 'lucide-react'
+import { ArrowLeft, Moon, MoonStar } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { LumeLogo } from '../../components/brand/Logo'
+import { PLAYLIST_ID } from './playlist'
 import { PlaylistPlayer } from './PlaylistPlayer'
 
 /**
- * Página da playlist de relaxamento (aberta pelo Press Kit e deixada num iPad na clínica):
+ * Página da playlist de relaxamento no painel (/admin/playlist), em tela cheia, deixada num iPad na clínica:
  * um relógio grande com a hora de Brasília, o player da playlist do YouTube e os vídeos para escolher.
  * Enquanto a aba estiver aberta e visível, pede ao navegador para não apagar a tela.
  */
-
-/** Playlist de relaxamento da LUME no YouTube. */
-export const PLAYLIST_ID = 'PLUbTKDH5Q5_g'
 
 const TIME_ZONE = 'America/Sao_Paulo'
 
@@ -24,12 +23,16 @@ export function PlaylistPage() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-noite text-lilas">
       <title>Playlist · LUME Estética &amp; Cuidado Integrado</title>
-      <meta name="robots" content="noindex" />
       <main className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col items-center gap-[3dvh] px-4 pt-[4dvh] landscape:gap-[2.5dvh] landscape:pt-[3dvh] sm:px-8">
         <Clock />
         <PlaylistPlayer playlistId={PLAYLIST_ID} />
       </main>
       <footer className="flex items-center justify-center gap-4 py-[2dvh] text-[11px] text-cinza/60">
+        <Link to="/admin" className="flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:text-perola">
+          <ArrowLeft className="size-3.5" strokeWidth={1.5} aria-hidden />
+          Painel
+        </Link>
+        <span aria-hidden className="h-3 w-px bg-white/15" />
         <LumeLogo className="w-16 opacity-60" />
         <span aria-hidden className="h-3 w-px bg-white/15" />
         <span className="flex items-center gap-2">

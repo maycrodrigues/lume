@@ -45,8 +45,6 @@ jobs:
       # O QR Code do Press Kit aponta para /lume/press-kit: com uma cópia do app nessa pasta,
       # o endereço responde 200 (e não o 404 acima), que leitores de QR e prévias de link aceitam.
       - run: mkdir -p dist/press-kit && cp dist/index.html dist/press-kit/index.html
-      # O mesmo para a /playlist, aberta a partir do Press Kit.
-      - run: mkdir -p dist/playlist && cp dist/index.html dist/playlist/index.html
 
       - uses: actions/configure-pages@v5
 

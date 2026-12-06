@@ -24,8 +24,6 @@ export function createAppRouter(loadServices: LoadServices) {
       { index: true, element: <LandingPage />, errorElement: <RouteError home="/" /> },
       // Destino do QR Code do Press Kit da inauguração (o endereço vai impresso: não mudar).
       { path: 'press-kit', lazy: screen(() => import('../features/press-kit/PressKitPage'), (m) => m.PressKitPage), errorElement: <RouteError home="/" /> },
-      // Playlist de relaxamento do Press Kit, com relógio (fica aberta num iPad na clínica).
-      { path: 'playlist', lazy: screen(() => import('../features/playlist/PlaylistPage'), (m) => m.PlaylistPage), errorElement: <RouteError home="/" /> },
       {
         path: 'admin',
         lazy: async () => {
@@ -52,6 +50,8 @@ export function createAppRouter(loadServices: LoadServices) {
               { path: '*', lazy: screen(() => import('../features/NotFoundPage'), (m) => m.NotFoundPage) },
             ],
           },
+          // Tela cheia, sem o menu: relógio e playlist de relaxamento para o iPad da clínica.
+          { path: 'playlist', lazy: screen(() => import('../features/playlist/PlaylistPage'), (m) => m.PlaylistPage) },
           { path: 'prescricoes/:prescriptionId/imprimir', lazy: screen(() => import('../features/medical-record/PrescriptionPrintPage'), (m) => m.PrescriptionPrintPage) },
           { path: 'pacientes/:patientId/anamnese/imprimir', lazy: screen(() => import('../features/assessments/QuestionnairePrintPage'), (m) => m.AnamnesisPrintPage) },
           { path: 'pacientes/:patientId/nutricional/imprimir', lazy: screen(() => import('../features/assessments/QuestionnairePrintPage'), (m) => m.NutritionPrintPage) },
