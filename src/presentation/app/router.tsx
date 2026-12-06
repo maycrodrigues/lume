@@ -50,6 +50,8 @@ export function createAppRouter(loadServices: LoadServices) {
               { path: '*', lazy: screen(() => import('../features/NotFoundPage'), (m) => m.NotFoundPage) },
             ],
           },
+          // Tela cheia, sem o menu: relógio e playlist de relaxamento para o iPad da clínica.
+          { path: 'playlist', lazy: screen(() => import('../features/playlist/PlaylistPage'), (m) => m.PlaylistPage) },
           { path: 'prescricoes/:prescriptionId/imprimir', lazy: screen(() => import('../features/medical-record/PrescriptionPrintPage'), (m) => m.PrescriptionPrintPage) },
           { path: 'pacientes/:patientId/anamnese/imprimir', lazy: screen(() => import('../features/assessments/QuestionnairePrintPage'), (m) => m.AnamnesisPrintPage) },
           { path: 'pacientes/:patientId/nutricional/imprimir', lazy: screen(() => import('../features/assessments/QuestionnairePrintPage'), (m) => m.NutritionPrintPage) },

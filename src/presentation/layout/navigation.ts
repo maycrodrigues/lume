@@ -1,4 +1,4 @@
-import { CalendarDays, LayoutDashboard, Package, ScrollText, Settings, Sparkles, TicketPercent, Users, Wallet, type LucideIcon } from 'lucide-react'
+import { CalendarDays, LayoutDashboard, Music, Package, ScrollText, Settings, Sparkles, TicketPercent, Users, Wallet, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -15,6 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/admin/cupons', label: 'Cupons', icon: TicketPercent },
   { to: '/admin/financeiro', label: 'Financeiro', icon: Wallet },
   { to: '/admin/registros', label: 'Registros', icon: ScrollText },
+  { to: '/admin/playlist', label: 'Playlist', icon: Music },
   { to: '/admin/configuracoes', label: 'Configurações', icon: Settings },
 ]
 

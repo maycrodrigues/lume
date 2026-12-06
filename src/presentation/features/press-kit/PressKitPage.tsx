@@ -6,6 +6,7 @@ import { LumeLogo } from '../../components/brand/Logo'
 import { cn } from '../../lib/cn'
 import { Photo, unsplash } from '../landing/photos'
 import { useSiteInfo, whatsappLink, type SiteInfo } from '../landing/site'
+import { PLAYLIST_YOUTUBE_URL } from '../playlist/playlist'
 
 /**
  * Página do QR Code do Press Kit da inauguração (todos os kits apontam para cá).
@@ -33,8 +34,6 @@ const PHOTO = unsplash('photo-1570174006382-148305ce4972', { width: 1280, height
 const VOUCHER_MESSAGE = 'Olá! Recebi o Press Kit da LUME e quero agendar meu momento com o voucher especial.'
 const CONTACT_MESSAGE = 'Olá! Recebi o Press Kit da LUME e gostaria de agendar um horário.'
 
-/** Playlist de relaxamento da LUME no YouTube, para acompanhar o ritual. */
-const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLJearBAE7Ahc'
 
 /**
  * Telefone e WhatsApp do Press Kit. Ficam fixos aqui (e não no site.json publicado pelo painel)
@@ -215,7 +214,7 @@ function Playlist() {
         <h3 className="mt-2 text-xl font-semibold text-perola">Uma playlist especial para relaxar</h3>
         <p className="mt-2 text-[15px] leading-relaxed text-cinza">Preparamos uma seleção de músicas para acompanhar o seu momento. Dê o play, diminua as luzes e deixe o som conduzir a sua pausa.</p>
       </div>
-      <CtaLink href={PLAYLIST_URL} external tone="light" icon={Headphones} className="sm:shrink-0">
+      <CtaLink href={PLAYLIST_YOUTUBE_URL} external tone="light" icon={Headphones} className="sm:shrink-0">
         Ouvir a playlist
       </CtaLink>
     </div>
