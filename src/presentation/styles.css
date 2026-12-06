@@ -266,6 +266,21 @@
       opacity: 0;
     }
   }
+  /* Playlist: barrinhas do vídeo que está tocando (paradas, mas visíveis, sem movimento liberado). */
+  .playlist-bar {
+    height: 40%;
+    transform-origin: bottom;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .playlist-bar {
+      animation: playlist-bar 0.9s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes playlist-bar {
+    from {
+      transform: scaleY(0.25);
+    }
+  }
   .closed-hatch {
     background-color: rgb(247 243 246 / 0.85);
     background-image: repeating-linear-gradient(135deg, var(--color-line-strong) 0 1px, transparent 1px 9px);
